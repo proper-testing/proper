@@ -1176,6 +1176,8 @@ can_be_tag(Tag, {atom,_,Atom}) ->
     Tag =:= Atom;
 can_be_tag(_Tag, {integer,_,_Int}) ->
     false;
+can_be_tag(_Tag, {char,_,_Char}) ->
+    false;
 can_be_tag(_Tag, {op,_,_Op,_Arg}) ->
     false;
 can_be_tag(_Tag, {op,_,_Op,_Arg1,_Arg2}) ->
@@ -1199,6 +1201,8 @@ cant_match(Pattern, {paren_type,_,[Type]}) ->
 cant_match(_Pattern, {atom,_,_Atom}) ->
     true;
 cant_match(_Pattern, {integer,_,_Int}) ->
+    true;
+cant_match(_Pattern, {char,_,_Char}) ->
     true;
 cant_match(_Pattern, {op,_,_Op,_Arg}) ->
     true;
@@ -1231,6 +1235,8 @@ cant_have_head({paren_type,_,[Type]}) ->
 cant_have_head({atom,_,_Atom}) ->
     true;
 cant_have_head({integer,_,_Int}) ->
+    true;
+cant_have_head({char,_,_Char}) ->
     true;
 cant_have_head({op,_,_Op,_Arg}) ->
     true;
@@ -1320,6 +1326,8 @@ is_instance(X, Mod, {remote_type,_,[{atom,_,RemMod},{atom,_,Name},ArgForms]},
 is_instance(SameAtom, _Mod, {atom,_,SameAtom}, _Stack) ->
     true;
 is_instance(SameInt, _Mod, {integer,_,SameInt}, _Stack) ->
+    true;
+is_instance(SameChar, _Mod, {char,_,SameChar}, _Stack) ->
     true;
 is_instance(X, _Mod, {op,_,_Op,_Arg} = Expr, _Stack) ->
     is_int_const(X, Expr);
@@ -1587,6 +1595,8 @@ convert(_Mod, {atom,_,Atom}, State, _Stack, _VarDict) ->
     {ok, {simple,proper_types:exactly(Atom)}, State};
 convert(_Mod, {integer,_,_Int} = IntExpr, State, _Stack, _VarDict) ->
     convert_integer(IntExpr, State);
+convert(_Mod, {char,_,_Char} = CharExpr, State, _Stack, _VarDict) ->
+    convert_integer(CharExpr, State);
 convert(_Mod, {op,_,_Op,_Arg} = OpExpr, State, _Stack, _VarDict) ->
     convert_integer(OpExpr, State);
 convert(_Mod, {op,_,_Op,_Arg1,_Arg2} = OpExpr, State, _Stack, _VarDict) ->
