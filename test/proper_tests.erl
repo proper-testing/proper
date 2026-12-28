@@ -33,7 +33,8 @@
 -include_lib("eunit/include/eunit.hrl").
 
 %% NOTE: Possibly here temporarily until the compiler's warnings are fixed.
--export_type([my_native_type/0, type_and_fun/0, type_only/0, id/1, lof/0]).
+-export_type([my_native_type/0, type_and_fun/0, type_only/0, id/1, lof/0,
+              my_char_literal/0]).
 -export_type([bin4/0, bits42/0, bits5x/0, bits7x/0, untyped/0]).
 
 %%------------------------------------------------------------------------------
@@ -351,6 +352,7 @@ simple_types_with_data() ->
      {integer(-999,-12), [-34,-999,-12], -12, [0,5], "-999..-12"},
      {integer(-99,21), [-98,0,21], 0, [-100], "-99..21"},
      {integer(0,0), [0], 0, [1,-1,100,-100], "0..0"},
+     {exactly($0), [$0], $0, [$1,0,zero], "$0"},
      {pos_integer(), [12,1,444], 1, [-12,0], "pos_integer()"},
      {non_neg_integer(), [42,0], 0, [-9,rr], "non_neg_integer()"},
      {neg_integer(), [-222,-1], -1, [0,1111], "neg_integer()"},
@@ -868,6 +870,7 @@ native_type_props_test_() ->
 		      is_integer(X) andalso is_integer(Y))),
      ?_passes(?FORALL(X, type_and_fun(), is_atom(X))),
      ?_passes(?FORALL(X, type_only(), is_integer(X))),
+     ?_passes(?FORALL(X, my_char_literal(), X =:= $0)),
      ?_passes(?FORALL(L, [integer()], length(L) =:= 1)),
      ?_fails(?FORALL(L, id([integer()]), length(L) =:= 1)),
      ?_passes(?FORALL(_, types_test1:exp1(), true)),
@@ -1556,6 +1559,7 @@ my_proper_type() -> atom().
 -type type_and_fun() :: integer().
 type_and_fun() -> atom().
 -type type_only() :: integer().
+-type my_char_literal() :: $0.
 -type id(X) :: X.
 -type lof() :: [float()].
 
